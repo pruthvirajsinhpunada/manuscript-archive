@@ -11,12 +11,10 @@ import SwiftUI
 struct HomeView: View {
     @State private var searchText: String = ""
     @State private var activities: [Activity] = []
-    @State private var showAddCollection = false
     
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
-                ScrollView(.vertical, showsIndicators: false) {
+            ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 8) {
                         // Header section
                         HeaderView()
@@ -45,29 +43,6 @@ struct HomeView: View {
                                 .frame(height: 100)
                         }
                     }
-                }
-                
-                // Floating Add Button
-                Button(action: { showAddCollection = true }) {
-                    ZStack {
-                        Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [AppColors.purpleAccent, AppColors.tealAccent],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .frame(width: 60, height: 60)
-                            .shadow(color: AppColors.purpleAccent.opacity(0.4), radius: 12, x: 0, y: 6)
-                        
-                        Image(systemName: "plus")
-                            .font(.system(size: 24, weight: .semibold))
-                            .foregroundColor(.white)
-                    }
-                }
-                .padding(.trailing, 24)
-                .padding(.bottom, 24)
             }
             .background(AppColors.pageBackground)
             .ignoresSafeArea(edges: .top)
@@ -75,9 +50,6 @@ struct HomeView: View {
             .onAppear {
                 // Refresh activities when view appears
                 activities = Activity.loadActivities()
-            }
-            .navigationDestination(isPresented: $showAddCollection) {
-                AddCollectionView()
             }
         }
     }

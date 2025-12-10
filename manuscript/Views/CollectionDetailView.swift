@@ -69,7 +69,7 @@ struct CollectionDetailView: View {
         Manuscript.stats(from: manuscripts)
     }
     
-    @State private var showAddManuscript = false
+
     
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -97,28 +97,6 @@ struct CollectionDetailView: View {
                     isGridView: isGridView
                 )
             }
-            
-            // Floating Add Button
-            Button(action: { showAddManuscript = true }) {
-                ZStack {
-                    Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [AppColors.purpleAccent, AppColors.tealAccent],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .frame(width: 60, height: 60)
-                        .shadow(color: AppColors.purpleAccent.opacity(0.4), radius: 12, x: 0, y: 6)
-                    
-                    Image(systemName: "plus")
-                        .font(.system(size: 24, weight: .semibold))
-                        .foregroundColor(.white)
-                }
-            }
-            .padding(.trailing, 24)
-            .padding(.bottom, 24)
         }
         .background(AppColors.pageBackground)
         .navigationBarHidden(true)
@@ -126,9 +104,6 @@ struct CollectionDetailView: View {
         .onAppear {
             // Reload manuscripts to reflect any status changes
             manuscripts = Manuscript.loadManuscripts(for: collection)
-        }
-        .navigationDestination(isPresented: $showAddManuscript) {
-            AddManuscriptView(collectionName: collection.name)
         }
     }
 }
