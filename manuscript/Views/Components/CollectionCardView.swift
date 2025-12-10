@@ -60,25 +60,43 @@ struct CollectionCardView: View {
     
     private var imageSection: some View {
         ZStack(alignment: .bottomLeading) {
-            // Dark gradient placeholder for image area
-            Rectangle()
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 0.20, green: 0.15, blue: 0.35),
-                            Color(red: 0.15, green: 0.18, blue: 0.30)
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+            // Collection cover image
+            if let uiImage = UIImage(named: collection.imageName) {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(height: AppDimensions.collectionCardImageHeight)
+                    .clipped()
+            } else {
+                // Dark gradient placeholder if image not found
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.20, green: 0.15, blue: 0.35),
+                                Color(red: 0.15, green: 0.18, blue: 0.30)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
                     )
-                )
-                .frame(height: AppDimensions.collectionCardImageHeight)
-                .overlay(
-                    // Book/Scroll icon as placeholder
-                    Image(systemName: "books.vertical.fill")
-                        .font(.system(size: 40))
-                        .foregroundColor(.white.opacity(0.2))
-                )
+                    .frame(height: AppDimensions.collectionCardImageHeight)
+                    .overlay(
+                        // Book/Scroll icon as placeholder
+                        Image(systemName: "books.vertical.fill")
+                            .font(.system(size: 40))
+                            .foregroundColor(.white.opacity(0.2))
+                    )
+            }
+            
+            // Dark overlay for better text visibility
+            LinearGradient(
+                colors: [Color.black.opacity(0.0), Color.black.opacity(0.6)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: AppDimensions.collectionCardImageHeight / 2)
+            .frame(maxHeight: .infinity, alignment: .bottom)
             
             // Date badge
             Text(collection.dateRange)
@@ -90,6 +108,7 @@ struct CollectionCardView: View {
                 .cornerRadius(6)
                 .padding(12)
         }
+        .frame(height: AppDimensions.collectionCardImageHeight)
         .clipShape(
             UnevenRoundedRectangle(
                 topLeadingRadius: AppDimensions.cardCornerRadius,

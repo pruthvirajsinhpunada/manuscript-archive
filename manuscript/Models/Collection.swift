@@ -91,34 +91,34 @@ extension ManuscriptCollection {
             dateRange: "14th - 15th century",
             languages: ["Latin", "Italian"],
             location: "Archivio di Stato, Modena",
-            imageName: "modena_manuscript_1",
+            imageName: "modena_letters_1",
             annotatedCount: 0,
             totalCount: 27,
             folderName: "Modena_LettereAntiche.II.13"
         ),
         ManuscriptCollection(
             id: UUID(),
-            name: "Modena_LettereAntiche.II.14",
-            description: "Ancient letters collection II.14 from the Estense archive, continuation of the historical correspondence.",
+            name: "Modena_LettereAntiche.II.9",
+            description: "Ancient letters collection II.9 from the Estense archive, continuation of the historical correspondence.",
             dateRange: "14th - 15th century",
             languages: ["Latin", "Italian"],
             location: "Archivio di Stato, Modena",
-            imageName: "modena_manuscript_2",
+            imageName: "modena_letters_2",
             annotatedCount: 0,
             totalCount: 6,
-            folderName: "Modena_LettereAntiche.II.14"
+            folderName: "Modena_LettereAntiche.II.9"
         ),
         ManuscriptCollection(
             id: UUID(),
-            name: "Modena_Manoscritti.II.12",
-            description: "Medieval manuscript codex II.12 from the Estense Library collection.",
+            name: "Modena_LettereAntiche_II.11",
+            description: "Medieval manuscript codex II.11 from the Estense Library collection.",
             dateRange: "14th - 15th century",
             languages: ["Latin", "Italian"],
             location: "Archivio di Stato, Modena",
             imageName: "modena_manuscript_3",
             annotatedCount: 0,
             totalCount: 7,
-            folderName: "Modena_Manoscritti.II.12"
+            folderName: "Modena_LettereAntiche_II.11"
         ),
         ManuscriptCollection(
             id: UUID(),
@@ -137,3 +137,4 @@ extension ManuscriptCollection {
     // Keep sampleCollections as alias for backwards compatibility
     static let sampleCollections: [ManuscriptCollection] = italianCollections
 }
+
