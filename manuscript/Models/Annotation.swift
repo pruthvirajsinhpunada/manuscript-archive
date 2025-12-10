@@ -54,6 +54,8 @@ struct Annotation: Identifiable {
     var internaPosizioneEsternaInterna: String
     var internaCarta: String
     var testoAutografato: Bool
+    var testoAutografatoSi: Bool
+    var testoAutografatoNo: Bool
     var tipologiaCartografia: Bool
     var tipologiaDecorato: Bool
     var tipologiaMusicato: Bool
@@ -64,6 +66,19 @@ struct Annotation: Identifiable {
     var linguaInglese: Bool
     var linguaEtiopico: Bool
     var internaAlfabeto: String
+    
+    // Interna Section 3 - Incipit
+    var incipitArgomento: Bool
+    var incipitCommento: Bool
+    var incipitGlossa: Bool
+    var incipitIndice: Bool
+    var incipitIntitolazione: Bool
+    var incipitIntroduzione: Bool
+    var incipitLetteraDedica: Bool
+    var incipitPrologo: Bool
+    var acefaloSi: Bool
+    var acefaloNo: Bool
+    var incipitTrascrizione: String
     
     // Esterna Page 2 - Composizione materiale
     var compositoSi: Bool
@@ -165,6 +180,8 @@ struct Annotation: Identifiable {
         internaPosizioneEsternaInterna: String = "",
         internaCarta: String = "",
         testoAutografato: Bool = false,
+        testoAutografatoSi: Bool = false,
+        testoAutografatoNo: Bool = false,
         tipologiaCartografia: Bool = false,
         tipologiaDecorato: Bool = false,
         tipologiaMusicato: Bool = false,
@@ -175,6 +192,17 @@ struct Annotation: Identifiable {
         linguaInglese: Bool = false,
         linguaEtiopico: Bool = false,
         internaAlfabeto: String = "",
+        incipitArgomento: Bool = false,
+        incipitCommento: Bool = false,
+        incipitGlossa: Bool = false,
+        incipitIndice: Bool = false,
+        incipitIntitolazione: Bool = false,
+        incipitIntroduzione: Bool = false,
+        incipitLetteraDedica: Bool = false,
+        incipitPrologo: Bool = false,
+        acefaloSi: Bool = false,
+        acefaloNo: Bool = false,
+        incipitTrascrizione: String = "",
         compositoSi: Bool = false,
         compositoNo: Bool = false,
         frammentoSi: Bool = false,
@@ -262,6 +290,8 @@ struct Annotation: Identifiable {
         self.internaPosizioneEsternaInterna = internaPosizioneEsternaInterna
         self.internaCarta = internaCarta
         self.testoAutografato = testoAutografato
+        self.testoAutografatoSi = testoAutografatoSi
+        self.testoAutografatoNo = testoAutografatoNo
         self.tipologiaCartografia = tipologiaCartografia
         self.tipologiaDecorato = tipologiaDecorato
         self.tipologiaMusicato = tipologiaMusicato
@@ -272,6 +302,17 @@ struct Annotation: Identifiable {
         self.linguaInglese = linguaInglese
         self.linguaEtiopico = linguaEtiopico
         self.internaAlfabeto = internaAlfabeto
+        self.incipitArgomento = incipitArgomento
+        self.incipitCommento = incipitCommento
+        self.incipitGlossa = incipitGlossa
+        self.incipitIndice = incipitIndice
+        self.incipitIntitolazione = incipitIntitolazione
+        self.incipitIntroduzione = incipitIntroduzione
+        self.incipitLetteraDedica = incipitLetteraDedica
+        self.incipitPrologo = incipitPrologo
+        self.acefaloSi = acefaloSi
+        self.acefaloNo = acefaloNo
+        self.incipitTrascrizione = incipitTrascrizione
         self.compositoSi = compositoSi
         self.compositoNo = compositoNo
         self.frammentoSi = frammentoSi

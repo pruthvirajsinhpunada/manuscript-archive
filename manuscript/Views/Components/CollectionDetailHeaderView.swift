@@ -117,20 +117,30 @@ struct CollectionDetailHeaderView: View {
     private var collectionInfo: some View {
         HStack(alignment: .top, spacing: 16) {
             // Collection thumbnail
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(
-                        LinearGradient(
-                            colors: [AppColors.purpleAccent, AppColors.tealAccent],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 80, height: 80)
-                
-                Image(systemName: "books.vertical.fill")
-                    .font(.system(size: 28))
-                    .foregroundColor(.white.opacity(0.9))
+            Group {
+                if let uiImage = UIImage(named: collection.imageName) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 80, height: 80)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(
+                                LinearGradient(
+                                    colors: [AppColors.purpleAccent, AppColors.tealAccent],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 80, height: 80)
+                        
+                        Image(systemName: "books.vertical.fill")
+                            .font(.system(size: 28))
+                            .foregroundColor(.white.opacity(0.9))
+                    }
+                }
             }
             
             // Collection details
