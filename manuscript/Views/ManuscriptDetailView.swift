@@ -17,57 +17,34 @@ struct ManuscriptDetailView: View {
     @State private var showAIChat = false
     
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            VStack(spacing: 0) {
-                // Header
-                ManuscriptDetailHeaderView(
-                    collectionName: collectionName,
-                    manuscriptFilename: manuscript.filename,
-                    onBack: { dismiss() }
-                )
-                
-                // Split view: Image viewer + Form
-                GeometryReader { geometry in
-                    HStack(spacing: 0) {
-                        // Left panel - Image viewer
-                        ImageViewerView(imagePath: manuscript.imagePath)
-                            .frame(width: geometry.size.width * 0.55)
-                        
-                        // Right panel - Annotation form
-                        AnnotationFormView(
-                            annotation: $annotation,
-                            manuscriptFilename: manuscript.filename,
-                            collectionFolderName: collectionFolderName
-                        )
-                            .frame(width: geometry.size.width * 0.45)
-                            .background(Color.white)
-                    }
-                }
-            }
+        VStack(spacing: 0) {
+            // Header
+            ManuscriptDetailHeaderView(
+                collectionName: collectionName,
+                manuscriptFilename: manuscript.filename,
+                onBack: { dismiss() }
+            )
             
-            // AI Chat Floating Button
-            Button(action: { showAIChat = true }) {
-                HStack(spacing: 8) {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 18, weight: .semibold))
-                    Text("AI")
-                        .font(.system(size: 16, weight: .bold))
-                }
-                .foregroundColor(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 14)
-                .background(
-                    LinearGradient(
-                        colors: [AppColors.purpleAccent, AppColors.tealAccent],
-                        startPoint: .leading,
-                        endPoint: .trailing
+            // Split view: Image viewer + Form
+            GeometryReader { geometry in
+                HStack(spacing: 0) {
+                    // Left panel - Image viewer with AI button in toolbar
+                    ImageViewerView(
+                        imagePath: manuscript.imagePath,
+                        onAITap: { showAIChat = true }
                     )
-                )
-                .cornerRadius(25)
-                .shadow(color: AppColors.purpleAccent.opacity(0.4), radius: 12, x: 0, y: 6)
+                        .frame(width: geometry.size.width * 0.55)
+                    
+                    // Right panel - Annotation form
+                    AnnotationFormView(
+                        annotation: $annotation,
+                        manuscriptFilename: manuscript.filename,
+                        collectionFolderName: collectionFolderName
+                    )
+                        .frame(width: geometry.size.width * 0.45)
+                        .background(Color.white)
+                }
             }
-            .padding(.trailing, 24)
-            .padding(.bottom, 24)
         }
         .navigationBarHidden(true)
         .ignoresSafeArea(edges: .top)

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ImageViewerView: View {
     let imagePath: String?
+    var onAITap: (() -> Void)? = nil  // Callback for AI button
     
     @State private var scale: CGFloat = 1.0
     @State private var lastScale: CGFloat = 1.0
@@ -125,6 +126,38 @@ struct ImageViewerView: View {
             toolbarButton(icon: "plus") {
                 withAnimation {
                     scale = min(scale + 0.25, 4.0)
+                }
+            }
+            
+            // Divider
+            Rectangle()
+                .fill(Color.white.opacity(0.3))
+                .frame(width: 1, height: 28)
+                .padding(.horizontal, 8)
+            
+            // DigiScript AI Button
+            if let onAITap = onAITap {
+                Button(action: onAITap) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "sparkles")
+                            .font(.system(size: 14, weight: .semibold))
+                        Text("DigiScript AI")
+                            .font(.system(size: 13, weight: .bold))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.55, green: 0.35, blue: 0.85),
+                                Color(red: 0.30, green: 0.70, blue: 0.75)
+                            ],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .cornerRadius(8)
                 }
             }
         }
