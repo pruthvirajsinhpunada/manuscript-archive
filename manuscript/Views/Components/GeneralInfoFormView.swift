@@ -537,6 +537,56 @@ struct EsternaFormView: View {
                             FormCheckbox(label: "AAAA-MM", isChecked: $annotation.formatoDataAAAAMM)
                         }
                         .padding(.leading, 20)
+                        
+                        // Dynamic date input fields based on selected format
+                        if annotation.formatoDataAAAA || annotation.formatoDataAAAAAAAA || 
+                           annotation.formatoDataAAAAMMGG || annotation.formatoDataAAAAMM {
+                            
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Numero*:")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundColor(AppColors.secondaryText)
+                                
+                                // AAAA - Single year
+                                if annotation.formatoDataAAAA {
+                                    HStack(spacing: 12) {
+                                        dateInputBox(label: "Anno", placeholder: "AAAA", text: $annotation.dataAnno)
+                                    }
+                                }
+                                
+                                // AAAA-AAAA - Year range
+                                if annotation.formatoDataAAAAAAAA {
+                                    HStack(spacing: 12) {
+                                        dateInputBox(label: "Anno (da)", placeholder: "AAAA", text: $annotation.dataAnno)
+                                        dateInputBox(label: "Anno (a)", placeholder: "AAAA", text: $annotation.dataAnno2)
+                                    }
+                                }
+                                
+                                // AAAA-MM-GG - Full date
+                                if annotation.formatoDataAAAAMMGG {
+                                    HStack(spacing: 12) {
+                                        dateInputBox(label: "Anno", placeholder: "AAAA", text: $annotation.dataAnno)
+                                        dateInputBox(label: "Mese", placeholder: "MM", text: $annotation.dataMese, width: 80)
+                                        dateInputBox(label: "Giorno", placeholder: "GG", text: $annotation.dataGiorno, width: 80)
+                                    }
+                                }
+                                
+                                // AAAA-MM - Year and month
+                                if annotation.formatoDataAAAAMM {
+                                    HStack(spacing: 12) {
+                                        dateInputBox(label: "Anno", placeholder: "AAAA", text: $annotation.dataAnno)
+                                        dateInputBox(label: "Mese", placeholder: "MM", text: $annotation.dataMese, width: 100)
+                                    }
+                                }
+                            }
+                            .padding(.top, 12)
+                            .padding(.leading, 20)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                            .animation(.easeInOut(duration: 0.2), value: annotation.formatoDataAAAA)
+                            .animation(.easeInOut(duration: 0.2), value: annotation.formatoDataAAAAAAAA)
+                            .animation(.easeInOut(duration: 0.2), value: annotation.formatoDataAAAAMMGG)
+                            .animation(.easeInOut(duration: 0.2), value: annotation.formatoDataAAAAMM)
+                        }
                     }
                     .padding(.leading, 32)
                 }
@@ -577,6 +627,30 @@ struct EsternaFormView: View {
                 }
                 .padding(.leading, 16)
             }
+        }
+    }
+    
+    // MARK: - Helper: Date Input Box
+    private func dateInputBox(label: String, placeholder: String, text: Binding<String>, width: CGFloat? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(AppColors.secondaryText)
+            
+            TextField(placeholder, text: text)
+                .font(.system(size: 16, weight: .medium))
+                .foregroundColor(AppColors.primaryText)
+                .multilineTextAlignment(.center)
+                .keyboardType(.numberPad)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 12)
+                .frame(width: width)
+                .background(Color.white.opacity(0.1))
+                .cornerRadius(10)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(AppColors.purpleAccent.opacity(0.5), lineWidth: 1)
+                )
         }
     }
 }

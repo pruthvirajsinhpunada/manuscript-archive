@@ -34,8 +34,10 @@ struct ChatMessage: Identifiable, Equatable {
 class OllamaService: ObservableObject {
     static let shared = OllamaService()
     
-    // Server configuration - Using port 80 (proxied via nginx)
-    private let serverURL = "http://131.175.205.58:80"
+    // Server configuration - Using SSH tunnel to Ollama
+    // Run: ssh -L 8080:localhost:11434 hack03@131.175.205.58
+    // This tunnels Mac port 8080 → VM Ollama port 11434
+    private let serverURL = "http://localhost:8080"
     private let model = "mistral"
     
     @Published var isLoading = false
