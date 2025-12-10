@@ -50,6 +50,7 @@ struct AnnotationTabBar: View {
 struct AnnotationFormView: View {
     @Binding var annotation: Annotation
     var manuscriptFilename: String = "manuscript.tif"
+    var collectionFolderName: String = ""  // For XML-based autofill
     
     @State private var selectedTab: AnnotationTab = .esterna
     @State private var isAutoFilling = false
@@ -271,19 +272,37 @@ struct AnnotationFormView: View {
         isAutoFilling = true
         showAutoFillSuccess = false
         
-        // Simulate AI processing time
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            // TODO: Integrate with actual AI service to analyze manuscript image
-            // For now, simulate autofill with sample data
-            withAnimation {
-                isAutoFilling = false
-                showAutoFillSuccess = true
-            }
+        // Perform autofill in background
+        DispatchQueue.global(qos: .userInitiated).async {
+            // Use the AutofillService to parse XML and fill the form
+            var tempAnnotation = annotation
+            let success = AutofillService.shared.autofillAnnotation(
+                &tempAnnotation,
+                forCollection: collectionFolderName
+            )
             
-            // Hide success message after 3 seconds
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-                withAnimation {
-                    showAutoFillSuccess = false
+            DispatchQueue.main.async {
+                if success {
+                    // Update the annotation with filled data
+                    annotation = tempAnnotation
+                    
+                    withAnimation {
+                        isAutoFilling = false
+                        showAutoFillSuccess = true
+                    }
+                    
+                    // Hide success message after 3 seconds
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                        withAnimation {
+                            showAutoFillSuccess = false
+                        }
+                    }
+                } else {
+                    // Autofill failed
+                    withAnimation {
+                        isAutoFilling = false
+                    }
+                    print("⚠️ Autofill failed for collection: \(collectionFolderName)")
                 }
             }
         }

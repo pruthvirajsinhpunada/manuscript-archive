@@ -93,6 +93,7 @@ struct CollectionDetailView: View {
                 ManuscriptGridView(
                     manuscripts: filteredManuscripts,
                     collectionName: collection.name,
+                    collectionFolderName: collection.folderName,
                     isGridView: isGridView
                 )
             }

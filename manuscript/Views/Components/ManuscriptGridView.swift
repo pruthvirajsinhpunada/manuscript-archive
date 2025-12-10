@@ -10,6 +10,7 @@ import SwiftUI
 struct ManuscriptGridView: View {
     let manuscripts: [Manuscript]
     let collectionName: String
+    let collectionFolderName: String  // For XML-based autofill
     var isGridView: Bool = true
     
     private let gridColumns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 5)
@@ -20,7 +21,11 @@ struct ManuscriptGridView: View {
                 // Grid View
                 LazyVGrid(columns: gridColumns, spacing: 20) {
                     ForEach(manuscripts) { manuscript in
-                        NavigationLink(destination: ManuscriptDetailView(manuscript: manuscript, collectionName: collectionName)) {
+                        NavigationLink(destination: ManuscriptDetailView(
+                            manuscript: manuscript,
+                            collectionName: collectionName,
+                            collectionFolderName: collectionFolderName
+                        )) {
                             ManuscriptCardView(manuscript: manuscript)
                         }
                         .buttonStyle(PlainButtonStyle())
@@ -32,7 +37,11 @@ struct ManuscriptGridView: View {
                 // List View
                 LazyVStack(spacing: 12) {
                     ForEach(manuscripts) { manuscript in
-                        NavigationLink(destination: ManuscriptDetailView(manuscript: manuscript, collectionName: collectionName)) {
+                        NavigationLink(destination: ManuscriptDetailView(
+                            manuscript: manuscript,
+                            collectionName: collectionName,
+                            collectionFolderName: collectionFolderName
+                        )) {
                             ManuscriptListRowView(manuscript: manuscript)
                         }
                         .buttonStyle(PlainButtonStyle())
@@ -130,9 +139,11 @@ struct ManuscriptListRowView: View {
             ManuscriptGridView(
                 manuscripts: Manuscript.loadManuscripts(for: ManuscriptCollection.sampleCollections[0]),
                 collectionName: "Felix Felicianus",
+                collectionFolderName: ManuscriptCollection.sampleCollections[0].folderName,
                 isGridView: true
             )
         }
         .background(AppColors.pageBackground)
     }
 }
+
