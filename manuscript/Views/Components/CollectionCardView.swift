@@ -54,20 +54,19 @@ struct CollectionCardView: View {
             .padding(16)
         }
         .frame(width: AppDimensions.collectionCardWidth)
-        .background(AppColors.cardBackground)
-        .cornerRadius(AppDimensions.cardCornerRadius)
-        .shadow(color: Color.black.opacity(0.06), radius: 10, x: 0, y: 4)
+        //.glassCard()
+        .glassEffect(.clear, in: RoundedRectangle(cornerRadius: 6))
     }
     
     private var imageSection: some View {
         ZStack(alignment: .bottomLeading) {
-            // Placeholder image with gradient
+            // Dark gradient placeholder for image area
             Rectangle()
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color(red: 0.45, green: 0.35, blue: 0.25),
-                            Color(red: 0.55, green: 0.45, blue: 0.35)
+                            Color(red: 0.20, green: 0.15, blue: 0.35),
+                            Color(red: 0.15, green: 0.18, blue: 0.30)
                         ],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
@@ -78,7 +77,7 @@ struct CollectionCardView: View {
                     // Book/Scroll icon as placeholder
                     Image(systemName: "books.vertical.fill")
                         .font(.system(size: 40))
-                        .foregroundColor(.white.opacity(0.3))
+                        .foregroundColor(.white.opacity(0.2))
                 )
             
             // Date badge

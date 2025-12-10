@@ -21,7 +21,7 @@ struct HeaderView: View {
                         .font(.system(size: 16))
                         .foregroundColor(AppColors.goldAccent)
                     
-                    Text("MANUSCRIPT ARCHIVE")
+                    Text("DigiScript AI")
                         .font(AppFonts.logoFont())
                         .foregroundColor(AppColors.goldAccent)
                         .tracking(1.5)
@@ -30,7 +30,7 @@ struct HeaderView: View {
                 Spacer().frame(height: 8)
                 
                 // Welcome text
-                Text("Welcome Back, Scholar")
+                Text("Welcome Andrea !!!")
                     .font(AppFonts.titleFont())
                     .foregroundColor(AppColors.lightText)
                 
@@ -46,27 +46,30 @@ struct HeaderView: View {
     }
     
     private var headerBackground: some View {
-        GeometryReader { geometry in
-            ZStack {
-                // Base color
-                AppColors.headerBackground
-                
-                // Diagonal stripes pattern
-                Canvas { context, size in
-                    let stripeWidth: CGFloat = 40
-                    let stripeSpacing: CGFloat = 60
-                    
-                    for i in stride(from: -size.height, to: size.width + size.height, by: stripeSpacing) {
-                        var path = Path()
-                        path.move(to: CGPoint(x: i, y: 0))
-                        path.addLine(to: CGPoint(x: i + size.height, y: size.height))
-                        path.addLine(to: CGPoint(x: i + size.height + stripeWidth, y: size.height))
-                        path.addLine(to: CGPoint(x: i + stripeWidth, y: 0))
-                        path.closeSubpath()
-                        
-                        context.fill(path, with: .color(AppColors.headerPattern.opacity(0.3)))
-                    }
-                }
+        ZStack {
+            // Beautiful gradient background - no stripes
+            LinearGradient(
+                colors: [
+                    Color(red: 0.18, green: 0.10, blue: 0.35),
+                    Color(red: 0.12, green: 0.15, blue: 0.40),
+                    Color(red: 0.08, green: 0.12, blue: 0.28)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            
+            // Subtle glow overlay at top
+            VStack {
+                LinearGradient(
+                    colors: [
+                        AppColors.purpleAccent.opacity(0.15),
+                        Color.clear
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 100)
+                Spacer()
             }
         }
     }

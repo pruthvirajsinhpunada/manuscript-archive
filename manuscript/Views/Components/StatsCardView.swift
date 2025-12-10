@@ -79,9 +79,7 @@ struct StatsCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: AppDimensions.statsCardHeight)
         .padding(20)
-        .background(AppColors.cardBackground)
-        .cornerRadius(AppDimensions.cardCornerRadius)
-        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+        .glassStatsCard()
     }
 }
 

@@ -31,9 +31,8 @@ struct RecentActivitySectionView: View {
                 }
             }
             .padding(20)
-            .background(AppColors.cardBackground)
-            .cornerRadius(AppDimensions.cardCornerRadius)
-            .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+            //.glassCard()
+            .glassEffect(.clear, in: RoundedRectangle(cornerRadius: 6))
             .padding(.horizontal, AppDimensions.horizontalPadding)
         }
     }

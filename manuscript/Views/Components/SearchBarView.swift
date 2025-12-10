@@ -22,9 +22,7 @@ struct SearchBarView: View {
         }
         .padding(.horizontal, 16)
         .frame(height: AppDimensions.searchBarHeight)
-        .background(AppColors.searchBackground)
-        .cornerRadius(AppDimensions.cardCornerRadius)
-        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+        .glassSearchBar()
         .padding(.horizontal, AppDimensions.horizontalPadding)
     }
 }

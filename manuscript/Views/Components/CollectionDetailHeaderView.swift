@@ -7,14 +7,36 @@
 
 import SwiftUI
 
+// Sort options enum
+enum SortOption: String, CaseIterable {
+    case nameAsc = "Name (A-Z)"
+    case nameDesc = "Name (Z-A)"
+    case dateAsc = "Date (Oldest)"
+    case dateDesc = "Date (Newest)"
+    case statusPending = "Status: Pending First"
+    case statusCompleted = "Status: Completed First"
+}
+
 struct CollectionDetailHeaderView: View {
     let collection: ManuscriptCollection
     let onBack: () -> Void
+    @Binding var isGridView: Bool
+    @Binding var sortOption: SortOption
+    
+    @State private var showSortMenu = false
     
     var body: some View {
-        ZStack {
-            // Background
-            AppColors.headerBackground
+        ZStack(alignment: .top) {
+            // Background - Dark blue gradient like home page
+            LinearGradient(
+                colors: [
+                    Color(red: 0.18, green: 0.10, blue: 0.35),
+                    Color(red: 0.12, green: 0.15, blue: 0.40),
+                    Color(red: 0.08, green: 0.12, blue: 0.28)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
             
             VStack(spacing: 0) {
                 // Top bar with back button and icons
@@ -23,10 +45,11 @@ struct CollectionDetailHeaderView: View {
                 
                 // Collection info
                 collectionInfo
-                    .padding(.top, 16)
-                    .padding(.bottom, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 16)
             }
         }
+        .frame(height: 220) // Fixed height to prevent expansion
     }
     
     private var topBar: some View {
@@ -42,7 +65,7 @@ struct CollectionDetailHeaderView: View {
                 .foregroundColor(.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
-                .background(Color.black.opacity(0.3))
+                .background(Color.white.opacity(0.15))
                 .cornerRadius(10)
             }
             
@@ -50,21 +73,40 @@ struct CollectionDetailHeaderView: View {
             
             // Grid and filter icons
             HStack(spacing: 12) {
-                Button(action: {}) {
-                    Image(systemName: "square.grid.2x2.fill")
+                // Grid/List Toggle Button
+                Button(action: {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        isGridView.toggle()
+                    }
+                }) {
+                    Image(systemName: isGridView ? "square.grid.2x2.fill" : "list.bullet")
                         .font(.system(size: 18))
                         .foregroundColor(.white)
                         .frame(width: 44, height: 44)
-                        .background(Color.black.opacity(0.3))
+                        .background(Color.white.opacity(0.15))
                         .cornerRadius(10)
                 }
                 
-                Button(action: {}) {
+                // Sort/Filter Menu Button
+                Menu {
+                    ForEach(SortOption.allCases, id: \.self) { option in
+                        Button(action: {
+                            sortOption = option
+                        }) {
+                            HStack {
+                                Text(option.rawValue)
+                                if sortOption == option {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
                     Image(systemName: "slider.horizontal.3")
                         .font(.system(size: 18))
                         .foregroundColor(.white)
                         .frame(width: 44, height: 44)
-                        .background(Color.black.opacity(0.3))
+                        .background(Color.white.opacity(0.15))
                         .cornerRadius(10)
                 }
             }
@@ -79,7 +121,7 @@ struct CollectionDetailHeaderView: View {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(
                         LinearGradient(
-                            colors: [Color(red: 0.55, green: 0.45, blue: 0.35), Color(red: 0.45, green: 0.35, blue: 0.25)],
+                            colors: [AppColors.purpleAccent, AppColors.tealAccent],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -88,7 +130,7 @@ struct CollectionDetailHeaderView: View {
                 
                 Image(systemName: "books.vertical.fill")
                     .font(.system(size: 28))
-                    .foregroundColor(.white.opacity(0.5))
+                    .foregroundColor(.white.opacity(0.9))
             }
             
             // Collection details
@@ -144,7 +186,9 @@ struct CollectionDetailHeaderView: View {
 #Preview {
     CollectionDetailHeaderView(
         collection: ManuscriptCollection.sampleCollections[0],
-        onBack: {}
+        onBack: {},
+        isGridView: .constant(true),
+        sortOption: .constant(.nameAsc)
     )
     .frame(height: 280)
 }

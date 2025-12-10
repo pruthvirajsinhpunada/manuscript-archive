@@ -20,10 +20,7 @@ struct ManuscriptDetailView: View {
             ManuscriptDetailHeaderView(
                 collectionName: collectionName,
                 manuscriptFilename: manuscript.filename,
-                status: annotation.status,
-                onBack: { dismiss() },
-                onSaveDraft: { saveDraft() },
-                onSubmitReview: { submitForReview() }
+                onBack: { dismiss() }
             )
             
             // Split view: Image viewer + Form
@@ -34,7 +31,10 @@ struct ManuscriptDetailView: View {
                         .frame(width: geometry.size.width * 0.55)
                     
                     // Right panel - Annotation form
-                    AnnotationFormView(annotation: $annotation)
+                    AnnotationFormView(
+                        annotation: $annotation,
+                        manuscriptFilename: manuscript.filename
+                    )
                         .frame(width: geometry.size.width * 0.45)
                         .background(Color.white)
                 }

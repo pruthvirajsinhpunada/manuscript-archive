@@ -69,7 +69,18 @@ struct StatsFilterBarView: View {
             .foregroundColor(isSelected ? .white : AppColors.primaryText)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(isSelected ? AppColors.headerBackground : AppColors.cardBackground)
+            .background(
+                isSelected
+                    ? AnyView(LinearGradient(
+                        colors: [
+                            Color(red: 0.18, green: 0.10, blue: 0.35),
+                            Color(red: 0.12, green: 0.15, blue: 0.40)
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    ))
+                    : AnyView(AppColors.cardBackground)
+            )
             .cornerRadius(10)
             .overlay(
                 RoundedRectangle(cornerRadius: 10)

@@ -127,14 +127,6 @@ struct ImageViewerView: View {
                     scale = min(scale + 0.25, 4.0)
                 }
             }
-            
-            Spacer().frame(width: 16)
-            
-            // Contrast
-            toolbarButton(icon: "circle.lefthalf.filled") {}
-            
-            // Brightness
-            toolbarButton(icon: "sun.max") {}
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
